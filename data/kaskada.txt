@@ -110,6 +110,13 @@ kaskada_NN_corr  = 1 // Effective density:  (0) No correlations,
 kaskada_piN_xsec = 1 // Full set of input data for pions: (0) Metropolis et al.,
 #                                                         (1) Oset et al.
 
+# Scale factor on the pion-N absorption cross section (default 1.0).
+# Multiplies sij(2) wherever it enters the cascade: total pi-N cross
+# section, per-step interaction probability, and the abs vs. other-
+# inelastic branching in PiData::fabs_inel(). Use to vary pion
+# absorption strength as a systematic.
+kaskada_piN_abs_scale = 1.0
+
 # Formation zone parameters:
 first_step = 0             // use (1) or not (0) the model for primary particles
 formation_zone    = fz-new // the recommended formation zone option

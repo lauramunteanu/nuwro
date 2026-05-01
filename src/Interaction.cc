@@ -4,7 +4,7 @@
 
 
 ///////////////////////////////////////////////////////////
-PiData::PiData(int xs):Ek(0),ij(0),nE(0),iE(0),aE(0),nD(1),iD(0),aD(0),xsec(xs)
+PiData::PiData(int xs, double abs_scale_):Ek(0),ij(0),nE(0),iE(0),aE(0),nD(1),iD(0),aD(0),xsec(xs),abs_scale(abs_scale_)
 { 
 	switch(xs)
 	{

@@ -167,6 +167,7 @@ private:
     double aD;
     double maxdens;
 	int xsec;
+	double abs_scale;
 const double *E, *s[3], *F[3], *Fc[3],
              *A[3], *B[3], *Cel[3], *Cinel[3], *Fp[3], *F2p;
 private:
@@ -254,7 +255,7 @@ private:
      }
 public:
  
-  PiData(int k);
+  PiData(int k, double abs_scale_=1.0);
   void setMetropolis();
   void set(double tab[11][16][26],double tab2[6][29]);
   void set_Ek(double NewEk)
@@ -385,7 +386,8 @@ public:
   /// k = 2  // abs
   /// Ek = kinetic energy 
 double PiData::sij (int k)
-{ 
+{
+    double scale = (k==2 ? abs_scale : 1.0);
     if (Ek <= 49*MeV && xsec==0)
       {	// Low energy Metropolis formula
         double x = Ek / PDG::mass_pi;
@@ -393,13 +395,13 @@ double PiData::sij (int k)
 		{
 		  case 0:  return (3.7 + 286 * x * x * x);
 		  case 1:  return (6.5 + 23.9 * x);
-		  case 2:  double p = sqrt(x*(x + 2));
-					return (16.4 * (0.14 / p + p));
+		  case 2:  {double p = sqrt(x*(x + 2));
+					return scale * (16.4 * (0.14 / p + p));}
 		}
         return 0;
-	}  
+	}
 	else
-		return max(0.0,dval2(s[k]));
+		return scale * max(0.0,dval2(s[k]));
 }
 
 ///////////////////////////////////////////////////////////
@@ -703,9 +705,9 @@ class Interaction
 
   public: 
     Interaction(data_container* _NN_xsec, data_container* _NN_inel, data_container* _NN_angle,
-                int xsec_piN):
+                int xsec_piN, double piN_abs_scale=1.0):
                 NN_xsec(_NN_xsec), NN_inel(_NN_inel), NN_angle(_NN_angle),
-                PD(xsec_piN){}
+                PD(xsec_piN, piN_abs_scale){}
                                               //!< The default constructor.
                                               /*!< Takes the data containers storing information about NN:
                                                    cross sections, and the coeeficients of inelasticity
