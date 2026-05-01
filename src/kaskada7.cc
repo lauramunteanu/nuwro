@@ -12,7 +12,7 @@ kaskada::kaskada(params &p, event &e1, input_data *input)
   nucl = make_nucleus(par);       // create nucleus defined in params
   radius = nucl->radius();        // calculate radius of the nucleus
 
-  I = new Interaction(input->get_data_container(0), input->get_data_container(1), input->get_data_container(2),par.kaskada_piN_xsec);
+  I = new Interaction(input->get_data_container(0), input->get_data_container(1), input->get_data_container(2),par.kaskada_piN_xsec,par.kaskada_piN_abs_scale);
   corr_func = input->get_nucl_data_container(0, par.nucleus_p, par.nucleus_n);
 }
 
